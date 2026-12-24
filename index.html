@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aljiba Ceasario Fathurrizqi - UI/UX Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --primary: #4f46e5;
+  --text: #14141a;
+  --muted: #5c5c6b;
+  --border: #e4e4ea;
+  --soft: #eef0ff;
+  --surface: #ffffff;
+  --bg: #87ceeb;
+  --side: clamp(20px, 8.33vw, 120px);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { font-family: Poppins, sans-serif; color: var(--text); background: var(--bg); line-height: 1.4; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; }
+
+/* Navbar */
+.navbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 20px var(--side); background: var(--surface);
+}
+.brand { font-size: 22px; font-weight: 600; line-height: 1.3; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 40px; font-size: 14px; font-weight: 600; color: var(--muted); }
+
+/* Tombol dan chip */
+.btn { display: inline-block; padding: 14px 28px; border: 1px solid transparent; border-radius: 999px; font-size: 14px; font-weight: 600; transition: transform .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-outline { background: var(--surface); border-color: var(--border); color: var(--text); }
+.chip { padding: 10px 18px; border-radius: 999px; background: var(--soft); color: var(--primary); font-size: 14px; font-weight: 600; }
+.chip-bold { font-weight: 700; }
+
+/* Umum */
+section { padding: 96px var(--side); }
+.muted { color: var(--muted); }
+.justify { text-align: justify; }
+.inter { font-family: Inter, sans-serif; }
+.heading { display: grid; gap: 8px; margin-bottom: 48px; }
+.heading p { color: var(--primary); font-size: 24px; font-weight: 600; }
+.heading h2 { font-size: 36px; line-height: 1.2; }
+
+/* Hero */
+.hero { display: flex; flex-direction: column; align-items: center; gap: 24px; padding-block: 120px; }
+h1 { font-size: clamp(34px, 4.45vw, 64px); line-height: 1.15; text-align: center; }
+.lead { font-size: 18px; line-height: 1.6; }
+.cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.skills { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding-top: 16px; }
+
+/* Kartu */
+.grid { display: grid; gap: 24px; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); align-items: start; }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.card { background: var(--surface); border: 1px solid var(--border); overflow: hidden; }
+.project { border-radius: 20px; }
+a.project { transition: transform .2s, box-shadow .2s; }
+a.project:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgb(20 20 26 / .12); }
+.thumb { height: 240px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: var(--soft); }
+.thumb-grey { background: var(--border); }
+.mock { display: block; border-radius: 8px; background: var(--surface); }
+.mock-lg { width: 180px; height: 100px; object-fit: cover; }
+.bar { width: 180px; height: 14px; background: var(--primary); }
+.bar-sm { width: 120px; height: 14px; }
+.project-body { display: grid; gap: 8px; padding: 24px; font-size: 14px; font-weight: 600; }
+.project-body h3 { font-size: 14px; }
+.tag, .num { color: var(--primary); }
+.step { display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 16px; line-height: 1.5; }
+.num { font-size: 40px; font-weight: 700; line-height: 1.2; }
+.step h3 { font-size: 22px; font-weight: 600; line-height: 1.3; }
+
+/* Tentang */
+.about { display: flex; align-items: flex-start; gap: 80px; }
+.photo { flex: 0 0 auto; width: min(440px, 100%); aspect-ratio: 1; border-radius: 24px; overflow: hidden; background: var(--soft); }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.info { flex: 1; display: grid; gap: 20px; }
+.info .heading { margin: 0; }
+.info .heading h2 { font-size: 40px; }
+.info .muted { font-size: 18px; line-height: 1.6; }
+.tools { font-weight: 600; }
+
+/* Kontak dan footer */
+.contact { display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+.contact h2 { font-size: 40px; line-height: 1.2; }
+.contact p { font-size: 18px; line-height: 1.6; }
+footer { min-height: 120px; padding: 32px var(--side); background: var(--surface); color: var(--muted); font-family: Inter, sans-serif; line-height: 1.5; text-align: center; }
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .about { flex-direction: column; align-items: center; gap: 40px; }
+}
+
+/* HP */
+@media (max-width: 640px) {
+  html { scroll-padding-top: 130px; }
+  .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  nav { gap: 16px; }
+  nav .btn { padding: 10px 18px; }
+  .brand { font-size: 18px; }
+  section { padding-block: 64px; }
+  .hero { padding-block: 56px; }
+  .justify { text-align: left; }
+  .heading h2 { font-size: 28px; }
+}
+</style>
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="#beranda">Aljiba Ceasario Fathurrizqi</a>
+    <nav>
+      <a href="#karya">Karya</a>
+      <a href="#proses">Proses</a>
+      <a href="#tentang">Tentang</a>
+      <a class="btn btn-primary" href="#kontak">Hubungi Saya</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <p class="chip chip-bold">UI/UX Designer · Tersedia untuk bekerja</p>
+      <h1>Saya merancang produk digital yang mudah dan menyenangkan digunakan</h1>
+      <p class="muted justify lead">Halo, saya Aljiba Ceasario Fathurrizqi. Saya lulusan S1 jurusan teknik informatika dengan IPK 3,49 dari Universitas Indraprasta PGRI. Senang belajar hal baru dan berorientasi pada pengembangan keterampilan pada bidang teknologi informasi. Tertarik pada bidang UI/UX Design, menggunakan figma, mulai dari riset pengguna, wireframe, hingga protoype interaktif dasar. Saya juga memiliki pengetahuan dasar tentang coding, serta pemahaman dasar dalam pengembangan aplikasi. Saya juga pernah mengikuti bootcamp di Course-net di tahun 2025 mengambil UI/UX design disana saya belajar tentang wireframe, user research, usability testing menggunakan maze</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#karya">Lihat Karya</a>
+        <a class="btn btn-outline" href="https://drive.google.com/file/d/16V42ejOJ62Pczpp9goWB7TF7v0OeGMXX/view?usp=sharing" target="_blank" rel="noopener">Lihat CV</a>
+      </div>
+      <ul class="skills">
+          <li class="chip">User Research</li>
+          <li class="chip">Wireframing</li>
+          <li class="chip">Prototyping</li>
+          <li class="chip">Design System</li>
+          <li class="chip">Figma</li>
+          <li class="chip">Usability Testing</li>
+          <li class="chip">HTML</li>
+          <li class="chip">CSS</li>
+      </ul>
+    </section>
+
+    <section id="karya">
+      <div class="heading">
+        <p>KARYA PILIHAN</p>
+        <h2>Project dan studi kasus</h2>
+      </div>
+      <div class="grid grid-3">
+        <a class="card project" href="https://www.figma.com/design/qHbHFBTcjcF5UIFCsoEtoX/case-study-gopay-app_aljiba-course-net-?node-id=0-1&amp;t=dOs564RyPt9qQ1wi-1" target="_blank" rel="noopener">
+          <div class="thumb">
+            <img class="mock mock-lg" src="assets/gopay.png" alt="Logo GoPay">
+            <span class="mock bar"></span>
+            <span class="mock bar-sm"></span>
+          </div>
+          <div class="project-body">
+            <p class="tag">MOBILE APP</p>
+            <h3>Gopay app</h3>
+            <p class="muted">Menambahkan search bar untuk memudahkan pengguna mencari fitur yang ingin digunakan</p>
+            <p>Studi kasus →</p>
+          </div>
+        </a>
+        <article class="card project">
+          <div class="thumb thumb-grey">
+            <span class="mock mock-lg"></span>
+            <span class="mock bar"></span>
+            <span class="mock bar-sm"></span>
+          </div>
+          <div class="project-body">
+            <p class="tag">WEB DASHBOARD</p>
+            <h3>Dashboard Penjualan UMKM</h3>
+            <p class="muted">Menyajikan data penjualan yang mudah dibaca pemilik usaha.</p>
+            <p>Studi kasus →</p>
+          </div>
+        </article>
+        <article class="card project">
+          <div class="thumb">
+            <span class="mock mock-lg"></span>
+            <span class="mock bar"></span>
+            <span class="mock bar-sm"></span>
+          </div>
+          <div class="project-body">
+            <p class="tag">E-COMMERCE</p>
+            <h3>Checkout Toko Online</h3>
+            <p class="muted">Merancang ulang checkout menjadi lebih ringkas dan jelas.</p>
+            <p>Studi kasus →</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="proses">
+      <div class="heading">
+        <p>PROSES DESAIN</p>
+        <h2>Cara saya bekerja</h2>
+      </div>
+      <div class="grid grid-4">
+        <article class="card step">
+          <p class="num">01</p>
+          <h3>Riset</h3>
+          <p class="muted">Memahami pengguna lewat wawancara dan analisis kompetitor.</p>
+        </article>
+        <article class="card step">
+          <p class="num">02</p>
+          <h3>Definisi</h3>
+          <p class="muted inter">Merumuskan masalah, persona, dan alur pengguna.</p>
+        </article>
+        <article class="card step">
+          <p class="num">03</p>
+          <h3 class="inter">Desain</h3>
+          <p class="muted">Wireframe, UI, dan prototipe interaktif di Figma.</p>
+        </article>
+        <article class="card step">
+          <p class="num">04</p>
+          <h3 class="inter">Uji</h3>
+          <p class="muted">Usability testing menggunakan maze.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="tentang" class="about">
+      <div class="photo">
+        <img src="assets/foto-profil.png" alt="Foto Aljiba Ceasario Fathurrizqi">
+      </div>
+      <div class="info">
+        <div class="heading">
+          <p>TENTANG SAYA</p>
+          <h2>UI/UX Design</h2>
+        </div>
+        <p class="muted justify">Saya UI/UX designer yang berfokus pada pengalaman yang sederhana dan mudah diakses. Saya lulusan S1 jurusan teknik informatika dengan IPK 3,49 dari Universitas Indraprasta PGRI. Senang belajar hal baru dan berorientasi pada pengembangan keterampilan pada bidang teknologi informasi. Tertarik pada bidang UI/UX Design, menggunakan figma, mulai dari riset pengguna, wireframe, hingga protoype interaktif dasar. Saya juga memiliki pengetahuan dasar tentang coding, serta pemahaman dasar dalam pengembangan aplikasi. Saya juga pernah mengikuti bootcamp di Course-net di tahun 2025 mengambil UI/UX design disana saya belajar tentang wireframe, user research, usability testing menggunakan maze</p>
+        <p class="tools">Tools: Figma · FigJam · Maze · html · css</p>
+      </div>
+    </section>
+
+    <section id="kontak" class="contact">
+      <h2>Hubungi saya</h2>
+      <p class="muted"><a href="mailto:aljibafatur@gmail.com">aljibafatur@gmail.com</a></p>
+      <a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=aljibafatur@gmail.com" target="_blank" rel="noopener">Kirim Email</a>
+    </section>
+  </main>
+
+  <footer>© 2026 Aljiba Ceasario Fathurrizqi. Dirancang di Figma.</footer>
+</body>
+</html>
